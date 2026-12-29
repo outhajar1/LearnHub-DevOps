@@ -1,0 +1,2 @@
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES               SELECTOR
+learnhub-api   3/3     3            3           15m   api          learnhub-api:1.0.5   app=learnhub-api

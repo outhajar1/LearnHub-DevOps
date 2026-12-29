@@ -1,0 +1,507 @@
+{
+  "info": {
+    "name": "LearnHub lifecycle",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/actuator/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"run\",pm.variables.replaceIn(\"{{$guid}}\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid category",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create categories",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Trial {{run}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Generated id\", ()=>{const id=pm.response.json().id; pm.expect(id).to.be.a(\"number\"); pm.collectionVariables.set(\"cat\",id);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit categories",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/categories/{{cat}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Trial {{run}}\",\"description\":\"Updated\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories/{{cat}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Change persisted\",()=>pm.expect(pm.response.json()).to.include({\"description\":\"Updated\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create courses",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/courses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Cloud\",\"level\":\"BEGINNER\",\"category\":{\"id\":{{cat}}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Generated id\", ()=>{const id=pm.response.json().id; pm.expect(id).to.be.a(\"number\"); pm.collectionVariables.set(\"course\",id);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit courses",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/courses/{{course}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Cloud II\",\"level\":\"BEGINNER\",\"category\":{\"id\":{{cat}}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/{{course}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Change persisted\",()=>pm.expect(pm.response.json()).to.include({\"title\":\"Cloud II\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create learners",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/learners",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"Test Student\",\"email\":\"{{run}}@example.org\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Generated id\", ()=>{const id=pm.response.json().id; pm.expect(id).to.be.a(\"number\"); pm.collectionVariables.set(\"student\",id);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List learners",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/learners"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit learners",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/learners/{{student}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"Updated Student\",\"email\":\"{{run}}@example.org\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read learners",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/learners/{{student}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Change persisted\",()=>pm.expect(pm.response.json()).to.include({\"fullName\":\"Updated Student\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enroll",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/enrollments?learnerId={{student}}&courseId={{course}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Generated id\", ()=>{const id=pm.response.json().id; pm.expect(id).to.be.a(\"number\"); pm.collectionVariables.set(\"enrollment\",id);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicate",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/enrollments?learnerId={{student}}&courseId={{course}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List enrollments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/enrollments"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Finish",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/enrollments/{{enrollment}}/progress?value=100"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Finished\",()=>pm.expect(pm.response.json().status).to.equal(\"COMPLETED\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove enrollments/{{enrollment}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/enrollments/{{enrollment}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove learners/{{student}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/learners/{{student}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove courses/{{course}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/courses/{{course}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove categories/{{cat}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/categories/{{cat}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deleted category",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories/{{cat}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

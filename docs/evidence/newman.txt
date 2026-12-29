@@ -1,0 +1,4 @@
+│              iterations │                 1 │                 0 │
+│                requests │                23 │                 0 │
+│              assertions │                31 │                 0 │
+│ total run duration: 3.1s                                        │

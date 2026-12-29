@@ -1,0 +1,5 @@
+api learnhub-api:1.0.5 running healthy
+db postgres:16-alpine running healthy
+grafana grafana/grafana:latest running 
+prometheus prom/prometheus:v3.5.0 running 
+web learnhub-web:1.0.3 running 

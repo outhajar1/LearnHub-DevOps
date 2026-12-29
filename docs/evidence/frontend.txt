@@ -1,0 +1,14 @@
+
+> learnhub-frontend@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1576 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.70 kB │ gzip:  0.41 kB
+dist/assets/index-p1NX-cPu.css   22.93 kB │ gzip:  5.78 kB
+dist/assets/index-Bzs5ZOO4.js   184.97 kB │ gzip: 56.68 kB
+✓ built in 3.29s
+found 0 vulnerabilities

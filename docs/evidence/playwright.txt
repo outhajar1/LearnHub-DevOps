@@ -1,0 +1,4 @@
+  ok 1 category.spec.js:5:1 › category CRUD survives a page reload (2.6s)
+  ok 2 category.spec.js:32:1 › Grafana dashboard and Prometheus target are live (2.5s)
+
+  2 passed (6.4s)

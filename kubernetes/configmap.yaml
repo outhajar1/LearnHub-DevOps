@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: learnhub-config
+  namespace: learnhub-ns
+data:
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/learnhub
+  SPRING_DATASOURCE_USERNAME: learnhub
+  POSTGRES_DB: learnhub

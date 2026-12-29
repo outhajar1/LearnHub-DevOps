@@ -1,0 +1,21 @@
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES               SELECTOR
+deployment.apps/learnhub-api   2/2     2            2           15m   api          learnhub-api:1.0.5   app=learnhub-api
+deployment.apps/learnhub-web   1/1     1            1           16m   web          learnhub-web:1.0.3   app=learnhub-web
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/postgres   1/1     19m   postgres     postgres:16-alpine
+
+NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/api            ClusterIP   10.110.140.244   <none>        8080/TCP         16m   app=learnhub-api
+service/learnhub-api   NodePort    10.99.163.47     <none>        8080:31908/TCP   16m   app=learnhub-api
+service/learnhub-web   NodePort    10.101.4.178     <none>        80:31863/TCP     16m   app=learnhub-web
+service/postgres       ClusterIP   10.104.22.49     <none>        5432/TCP         19m   app=postgres
+
+NAME                                             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/postgres-data-postgres-0   Bound    pvc-1202e3e3-57ea-41b4-b6ae-f4672b64a08a   2Gi        RWO            standard       <unset>                 19m   Filesystem
+
+NAME                                READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/learnhub-api-5d78cb5f5-44qj6    1/1     Running   0          2m27s   10.244.0.15   minikube   <none>           <none>
+pod/learnhub-api-5d78cb5f5-lczhj    1/1     Running   0          102s    10.244.0.16   minikube   <none>           <none>
+pod/learnhub-web-56b68cffb5-lms4w   1/1     Running   0          12m     10.244.0.10   minikube   <none>           <none>
+pod/postgres-0                      1/1     Running   0          19m     10.244.0.6    minikube   <none>           <none>

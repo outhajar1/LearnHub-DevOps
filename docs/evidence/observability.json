@@ -1,0 +1,25 @@
+{
+  "captured": "2026-12-29T16:15:13.8341608+00:00",
+  "api": "UP",
+  "openapi": "3.1.0",
+  "endpoints": [
+    "/api/learners/{id}",
+    "/api/courses/{id}",
+    "/api/categories/{id}",
+    "/api/learners",
+    "/api/enrollments",
+    "/api/courses",
+    "/api/categories",
+    "/api/enrollments/{id}/progress",
+    "/api/enrollments/{id}"
+  ],
+  "prometheus": "up",
+  "lastScrape": "2026-12-29T16:15:08.108564429Z",
+  "dashboard": "LearnHub",
+  "panels": [
+    "API availability",
+    "Requests per second",
+    "Heap used (bytes)",
+    "Active database connections"
+  ]
+}

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LearnHub lifecycle" tests="23" time="1.567">
+  <testsuite name="Health" id="621b9bb8-4627-4954-b37d-14d4b6ec3fe5" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.054">
+    <testcase name="HTTP 200" time="0.054" classname="Health"/>
+  </testsuite>
+  <testsuite name="Invalid category" id="8be4e0c9-5acd-4a89-b7a9-b0b8ca6fc5d1" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.109">
+    <testcase name="HTTP 400" time="0.109" classname="InvalidCategory"/>
+  </testsuite>
+  <testsuite name="Create categories" id="3b5016f3-8357-4826-aa6d-e964691d30b4" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.106">
+    <testcase name="HTTP 200" time="0.106" classname="CreateCategories"/>
+    <testcase name="Generated id" time="0.106" classname="CreateCategories"/>
+  </testsuite>
+  <testsuite name="List categories" id="fcc801d6-92af-42b8-98f3-0f4b0ccdd541" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.162">
+    <testcase name="HTTP 200" time="0.162" classname="ListCategories"/>
+  </testsuite>
+  <testsuite name="Edit categories" id="71bfd9ed-1220-4b36-a00d-17e630586862" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.053">
+    <testcase name="HTTP 200" time="0.053" classname="EditCategories"/>
+  </testsuite>
+  <testsuite name="Read categories" id="7c30ab52-7dbf-43fd-9c7a-f0051ed1b0f4" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 200" time="0.015" classname="ReadCategories"/>
+    <testcase name="Change persisted" time="0.015" classname="ReadCategories"/>
+  </testsuite>
+  <testsuite name="Create courses" id="dc50703d-9aa7-42c0-8551-b111bb2c9f64" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.107">
+    <testcase name="HTTP 200" time="0.107" classname="CreateCourses"/>
+    <testcase name="Generated id" time="0.107" classname="CreateCourses"/>
+  </testsuite>
+  <testsuite name="List courses" id="ad935933-67c6-4475-8a7c-44f70cda8152" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.025">
+    <testcase name="HTTP 200" time="0.025" classname="ListCourses"/>
+  </testsuite>
+  <testsuite name="Edit courses" id="ba959f74-06dd-4055-99f3-484a634298fd" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.071">
+    <testcase name="HTTP 200" time="0.071" classname="EditCourses"/>
+  </testsuite>
+  <testsuite name="Read courses" id="56aef520-5538-4de5-b25a-bb70849de424" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200" time="0.012" classname="ReadCourses"/>
+    <testcase name="Change persisted" time="0.012" classname="ReadCourses"/>
+  </testsuite>
+  <testsuite name="Create learners" id="24ba8635-70a4-4e4b-a9c0-798f1f7f3a14" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.461">
+    <testcase name="HTTP 200" time="0.461" classname="CreateLearners"/>
+    <testcase name="Generated id" time="0.461" classname="CreateLearners"/>
+  </testsuite>
+  <testsuite name="List learners" id="aa4cbc35-5182-4448-bc5b-f429d786de24" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.030">
+    <testcase name="HTTP 200" time="0.030" classname="ListLearners"/>
+  </testsuite>
+  <testsuite name="Edit learners" id="b22a49f1-4bed-4234-aba7-5ba6858745f5" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.058">
+    <testcase name="HTTP 200" time="0.058" classname="EditLearners"/>
+  </testsuite>
+  <testsuite name="Read learners" id="de3ee395-3866-4bd3-b806-9bc6d6b97fd8" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 200" time="0.017" classname="ReadLearners"/>
+    <testcase name="Change persisted" time="0.017" classname="ReadLearners"/>
+  </testsuite>
+  <testsuite name="Enroll" id="6fc2d6de-179e-4522-9caf-92a15b1031ac" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.094">
+    <testcase name="HTTP 200" time="0.094" classname="Enroll"/>
+    <testcase name="Generated id" time="0.094" classname="Enroll"/>
+  </testsuite>
+  <testsuite name="Duplicate" id="83c991c8-b864-492c-a32b-727b046c3159" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.026">
+    <testcase name="HTTP 409" time="0.026" classname="Duplicate"/>
+  </testsuite>
+  <testsuite name="List enrollments" id="d7f335a9-567a-4eea-b514-e3da1d196d34" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.024">
+    <testcase name="HTTP 200" time="0.024" classname="ListEnrollments"/>
+  </testsuite>
+  <testsuite name="Finish" id="0a125fce-6408-43a7-a197-be65a1032d70" timestamp="2026-12-29T16:10:31.095Z" tests="2" failures="0" errors="0" time="0.038">
+    <testcase name="HTTP 200" time="0.038" classname="Finish"/>
+    <testcase name="Finished" time="0.038" classname="Finish"/>
+  </testsuite>
+  <testsuite name="Remove enrollments/{{enrollment}}" id="eae4cef7-7d1f-49b6-b052-40c418116880" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.031">
+    <testcase name="HTTP 200" time="0.031" classname="RemoveEnrollmentsEnrollment"/>
+  </testsuite>
+  <testsuite name="Remove learners/{{student}}" id="1553d2db-0272-40a8-912f-3dd5170ba2ea" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="HTTP 200" time="0.016" classname="RemoveLearnersStudent"/>
+  </testsuite>
+  <testsuite name="Remove courses/{{course}}" id="2a72fd4c-8029-4613-ad16-8a45bd0b3776" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.028">
+    <testcase name="HTTP 200" time="0.028" classname="RemoveCoursesCourse"/>
+  </testsuite>
+  <testsuite name="Remove categories/{{cat}}" id="db46c294-9b44-4426-b00e-24d3dfd05565" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 200" time="0.017" classname="RemoveCategoriesCat"/>
+  </testsuite>
+  <testsuite name="Deleted category" id="a292978b-d615-4378-91ac-c896508cc9d4" timestamp="2026-12-29T16:10:31.095Z" tests="1" failures="0" errors="0" time="0.013">
+    <testcase name="HTTP 404" time="0.013" classname="DeletedCategory"/>
+  </testsuite>
+</testsuites>
