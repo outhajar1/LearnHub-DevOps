@@ -69,12 +69,15 @@ jobs:
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for image in learnhub-api:1.0.5 learnhub-web:1.0.3; do
-            dest="ghcr.io/${GITHUB_REPOSITORY,,}/${image%:*}:$GITHUB_SHA"
+            service=${image%:*}
+            dest="ghcr.io/${GITHUB_REPOSITORY,,}-${service#learnhub-}:$GITHUB_SHA"
             docker tag "$image" "$dest"
-            docker push "$dest"
+            docker push --platform linux/amd64 "$dest"
+            docker manifest inspect "$dest" > /dev/null
           done
       - if: always()
         run: docker compose down
+
 
 
 
