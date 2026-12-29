@@ -1,0 +1,6 @@
+
+Scope  Covered Missed Total LineCoverage
+-----  ------- ------ ----- ------------
+BUNDLE     242     12   254 95,28 %
+
+

@@ -5,7 +5,7 @@ Exécution du 29 décembre 2026 sous Windows avec Docker Desktop 29.0.1, Maven 3
 | Contrôle | Résultat constaté | Preuve |
 |---|---|---|
 | Maven clean verify | 43 réussites, 0 échec, 0 erreur, 0 ignoré. 21 tests du service, 20 MVC, 2 HTTP avec Testcontainers | [Sortie Maven](evidence/maven.txt) |
-| JaCoCo | 243/255 lignes (95,29 %), 51/64 branches (79,69 %), 875/937 instructions (93,38 %) | [Mesures par classe](evidence/jacoco.csv) |
+| JaCoCo | 242/254 lignes (95,28 %), 51/64 branches (79,69 %), 875/937 instructions (93,38 %) | [Compteur global](evidence/coverage.txt) |
 | Interface | Compilation Vite réussie, npm audit sans alerte lors du contrôle | [Sortie npm](evidence/frontend.txt) |
 | Newman | 23 requêtes et 31 assertions réussies | [Synthèse](evidence/newman.txt) · [JUnit XML](evidence/newman.xml) |
 | Chrome | 2 scénarios réussis sur la pile Compose | [Résultats](evidence/playwright.txt) |
@@ -34,8 +34,13 @@ foreach ($image in 'learnhub-api:1.0.5','learnhub-web:1.0.3') {
 }
 ```
 
-Les résultats de sécurité dépendent des images et de la base de signatures du jour. Le périmètre du scan est limité aux deux images applicatives. Le contrôle Actionlint du workflow a renvoyé le code 0. Aucun push, aucune publication GHCR et aucune exécution GitHub Actions distante ne sont attestés par cette validation. Les revues entre étudiants et la résolution d’un conflit réel restent à documenter par l’équipe. Les préférences du profil sont locales au navigateur. Le projet ne comporte ni service d’envoi de courriels ni gestion de comptes authentifiés.
+Les résultats de sécurité dépendent des images et de la base de signatures du jour. Le périmètre du scan est limité aux deux images applicatives. Le contrôle Actionlint du workflow a renvoyé le code 0. Le [contrôle GitHub Actions sur develop](https://github.com/outhajar1/LearnHub-DevOps/actions/runs/52562268511) a réussi. La publication GHCR concerne main uniquement. Les revues entre étudiants et la résolution d’un conflit réel restent à documenter par l’équipe. Les préférences du profil sont locales au navigateur. Le projet ne comporte ni service d’envoi de courriels ni gestion de comptes authentifiés.
 
 ## Disponibilité Kubernetes
 
 Après ajustement de la stratégie de remplacement, [120 lectures sur 120](evidence/rollout.txt) ont abouti depuis le pod Nginx, à une seconde d’intervalle. Le déploiement est ensuite passé à [trois répliques disponibles](evidence/scaling.txt) avant de revenir à deux répliques. Ce contrôle ponctuel ne constitue pas un test de charge.
+
+
+## Calcul de la couverture
+
+Après Maven verify, lancer `./scripts/coverage.ps1`. Le compteur LINE à la racine du rapport XML compte 242 lignes exécutées et 12 manquées. Le calcul donne 242 ÷ 254, soit 95,28 %. Additionner les lignes du CSV par classe compterait deux fois une ligne commune à CorsConfig et à sa classe anonyme. Le pourcentage de 93 % de la première colonne du rapport HTML concerne les instructions.

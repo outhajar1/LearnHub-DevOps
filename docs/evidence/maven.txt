@@ -1,11 +1,11 @@
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.47 s -- in com.learnhub.controller.CategoryControllerTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.199 s -- in com.learnhub.controller.CourseControllerTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.689 s -- in com.learnhub.controller.EnrollmentControllerTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.535 s -- in com.learnhub.controller.LearnerControllerTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 52.32 s -- in com.learnhub.integration.LearnHubApiIntegrationTest
-[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.241 s -- in com.learnhub.service.LearnHubServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.80 s -- in com.learnhub.controller.CategoryControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.245 s -- in com.learnhub.controller.CourseControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.875 s -- in com.learnhub.controller.EnrollmentControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.084 s -- in com.learnhub.controller.LearnerControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.07 s -- in com.learnhub.integration.LearnHubApiIntegrationTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.157 s -- in com.learnhub.service.LearnHubServiceTest
 [INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
 [INFO] All coverage checks have been met.
 [INFO] BUILD SUCCESS
-[INFO] Total time:  02:18 min
-[INFO] Finished at: 2026-12-29T16:11:31Z
+[INFO] Total time:  02:02 min
+[INFO] Finished at: 2026-12-29T16:23:25Z
