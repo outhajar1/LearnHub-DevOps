@@ -72,3 +72,4 @@ Après `./scripts/verify.ps1`, exécuter `./scripts/package.ps1` depuis le dép�
 - [Exécution GitHub Actions sur main](https://github.com/outhajar1/LearnHub-DevOps/actions/runs/52562926739)
 
 Le workflow construit le projet Maven à la racine. Sur le commit fc11978, le job verify a exécuté les tests, téléversé les rapports et publié les deux images Linux amd64 sur GHCR. Le tag complet correspond au SHA du commit. Les noms de paquets sont ghcr.io/outhajar1/learnhub-devops-api et ghcr.io/outhajar1/learnhub-devops-web. Le déploiement sur Minikube reste indépendant du registre.
+`./scripts/verify-delivery.ps1` vérifie les sections du script, les sources des diapositives, les liens locaux et les empreintes SHA-256 des captures intégrées dans le PowerPoint.
