@@ -63,3 +63,12 @@ Le [workflow](.github/workflows/ci-cd.yml) vérifie les changements sur main, de
 ## Archive de remise
 
 Après `./scripts/verify.ps1`, exécuter `./scripts/package.ps1` depuis le dépôt Git sous PowerShell 7. Le script produit une archive horodatée et une empreinte SHA-256. Dans cette archive, ouvrir docs/coverage/index.html pour consulter la couverture par classe. Les fichiers privés de connexion, les volumes et les sauvegardes de données ne sont pas nécessaires pour corriger le projet.
+
+## Soutenance
+
+- [Présentation PowerPoint](docs/presentation/LearnHub_DevOps_Presentation.pptx)
+- [Script oral avec questions du jury](docs/presentation/Script_Oral_LearnHub.docx)
+- [Captures et légendes](docs/presentation/evidence/README.md)
+- [Exécution GitHub Actions sur main](https://github.com/outhajar1/LearnHub-DevOps/actions/runs/52562926739)
+
+Le workflow construit le projet Maven à la racine. Sur le commit fc11978, le job verify a exécuté les tests, téléversé les rapports et publié les deux images Linux amd64 sur GHCR. Le tag complet correspond au SHA du commit. Les noms de paquets sont ghcr.io/outhajar1/learnhub-devops-api et ghcr.io/outhajar1/learnhub-devops-web. Le déploiement sur Minikube reste indépendant du registre.
